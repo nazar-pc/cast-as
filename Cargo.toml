@@ -1,0 +1,35 @@
+[package]
+name = "cast-as"
+description = "Infallible conversions between usize/isize and other integers that are lossless on the target platform"
+keywords = ["cast", "convert", "integer", "usize", "no-std"]
+categories = ["rust-patterns", "no-std::no-alloc"]
+repository = "https://github.com/nazar-pc/cast-as"
+license = "0BSD"
+version = "0.1.0"
+authors = ["Nazar Mokrynskyi <nazar@mokrynskyi.com>"]
+edition = "2024"
+rust-version = "1.89"
+include = [
+    "/src",
+    "/Cargo.toml",
+    "/CHANGELOG.md",
+    "/README.md",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+# Makes all traits const traits, requires nightly Rust
+const-trait = []
+
+[lints.rust]
+rust_2018_idioms = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+# Conversions compile into at most one instruction, so they should always be inlined, even in debug builds
+inline_always = "allow"
